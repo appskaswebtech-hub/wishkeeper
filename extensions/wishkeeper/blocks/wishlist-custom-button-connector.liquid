@@ -1,0 +1,37 @@
+{% comment %}
+  Wishlist Custom Button Connector — App Embed Block
+  Wires up existing theme markup like:
+    <button class="st-wishlist-button" data-handle="{{ product.handle }}">Add to Wishlist</button>
+  without requiring any theme code edits beyond enabling this app embed once.
+{% endcomment %}
+
+<script>
+  window.__wlCustomBtnConfig = {
+    shop: {{ shop.permanent_domain | json }},
+    proxyUrl: {{ shop.url | json }} + "/apps/wishlist",
+    customerId: {{ customer.id | json }},
+    selector: {{ block.settings.selector | json }},
+    // The locale the shopper is actually browsing in, so the widget follows
+    // the storefront language instead of one store-wide setting.
+    locale: {{ request.locale.iso_code | json }}
+  };
+</script>
+<script src="{{ 'wishlist-custom-button.js' | asset_url }}" defer></script>
+
+{% if template.name == 'product' %}
+  {%- comment -%}
+    Loads the standard Add to Wishlist button's script/styles site-wide on
+    product pages, so a manually pasted button marker (see Settings →
+    "Manual button placement") works even without the theme block added.
+  {%- endcomment -%}
+  <link rel="stylesheet" href="{{ 'wishlist-button.css' | asset_url }}">
+  <script src="{{ 'wishlist-button.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Wishlist Btn Connector",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}

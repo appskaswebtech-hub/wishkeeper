@@ -1,0 +1,25 @@
+{% comment %}
+  Wishlist Collection Hearts — App Embed Block
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'wishlist-collection.css' | asset_url }}">
+
+<script>
+  window.__wlCollectionConfig = {
+    shop: {{ shop.permanent_domain | json }},
+    proxyUrl: {{ shop.url | json }} + "/apps/wishlist",
+    customerId: {{ customer.id | json }},
+    // The locale the shopper is actually browsing in, so the widget follows
+    // the storefront language instead of one store-wide setting.
+    locale: {{ request.locale.iso_code | json }}
+  };
+</script>
+<script src="{{ 'wishlist-collection.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Wishlist (Collections)",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}

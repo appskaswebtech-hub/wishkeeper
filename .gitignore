@@ -1,0 +1,49 @@
+node_modules
+
+# macOS
+.DS_Store
+
+/.cache
+/build
+/app/build
+/public/build/
+/public/_dev
+/app/public/build
+
+# Support chat attachments
+/public/uploads/support/*
+!/public/uploads/support/.gitkeep
+
+# Local database
+/prisma/dev.sqlite
+/prisma/dev.sqlite-journal
+database.sqlite
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+
+# Environment variables
+.env
+.env.*
+
+# Extension build files
+/extensions/*/dist
+
+# Shopify development files
+.shopify/*
+.shopify.lock
+
+# React Router generated files
+.react-router/
+
+# Local development configurations
+.mcp.json
+.cursor/mcp.json
+
+# Backup files
+*.save
+*.save.*
+
+# Log files
+*.log
